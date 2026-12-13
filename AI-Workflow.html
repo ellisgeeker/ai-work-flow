@@ -1,0 +1,558 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 全栈开发手册</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1150px;padding:26px;background:#f4f6f8;color:#142d37;font:16px/1.65 system-ui,"PingFang SC",sans-serif}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #d5dfe3;background:white;border-radius:9px;padding:7px 13px}button:hover,select:hover{border-color:#09847a}header,.row,footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}small,b,summary{font-size:13px}small{color:#536a75}header b{letter-spacing:2px;color:#00796e}h1{font-size:clamp(24px,4vw,35px);margin:14px 0 2px;letter-spacing:-1px}p{margin:4px 0 14px}#mode{display:flex;gap:6px;flex-wrap:wrap}.on,#next{background:#006d63;color:white;border-color:#006d63}#map{display:flex;align-items:center;margin:20px 0;padding:18px;border-radius:16px;background:#142d37;color:#c4d5dc;gap:9px}#map button{background:#233f4a;color:white;border:1px solid #49606b;font-size:14px;flex:1;padding:10px 3px}#map .active{background:#a6f0d6;color:#123d37;border-color:#a6f0d6}#fork{display:grid;gap:6px;flex:1.4}#map i{font-style:normal;color:#8ca8ae}main{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start}article,nav,details{background:white;border:1px solid #dce4e6;border-radius:15px;padding:22px}nav{padding:14px}nav button{display:flex;align-items:center;width:100%;text-align:left;border:1px solid transparent;padding:11px 8px;gap:12px}nav button span{font:13px monospace;border:1px solid #d6e3e3;padding:5px;border-radius:7px}nav .sel{background:#e2f6ef;color:#026256;font-weight:650}progress{width:100%;accent-color:#008374;height:7px;margin:10px 0}h2{font-size:24px;margin:5px 0}h3{font-size:14px;margin:0;color:#35505b}.box{padding:14px 16px;background:#f2f5f8;border-radius:10px;margin:14px 0}.dark{background:#142d37;color:#dbfff1}.dark h3{color:#bed4dd}.box button{background:transparent;color:inherit;font-size:12px;padding:3px 10px;border-color:#91a7ad}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.75 ui-monospace,monospace;margin:9px 0 0}.prompt pre{font:inherit}.gate{border-left:3px solid #0c9077;background:#ecfaf4;padding:12px;margin:16px 0}.gate b{display:block;color:#00705e}a{color:#066b65}footer{margin-top:14px}details{margin:14px 0;padding:14px 18px}summary{cursor:pointer;font-weight:bold}#tags{color:#006c64;font-weight:600}#note{margin:15px 0}#reset{font-size:12px;padding:3px 8px} @media(max-width:800px){body{padding:13px}main{display:block}nav{margin-bottom:12px}#list{display:flex;overflow:auto}nav button{white-space:nowrap;width:auto;padding:7px}article{padding:15px}#map{padding:9px;gap:3px}#map button{font-size:12px}#map i{font-size:11px}#fork{flex:1.25}#mode button{padding:6px 8px}select{padding:5px}}
+#scenes{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}#intro{margin:8px 0 16px;color:#35605c}#mode{margin:6px 0}nav{max-height:78vh;display:flex;flex-direction:column}nav #list{overflow:auto}#list{position:relative}#detail{scroll-margin-top:12px}@media(max-width:800px){#scenes button{padding:6px 9px;font-size:14px}nav{max-height:none}}#stack{border-block:1px solid #d4e0df;padding:12px 0;margin:12px 0}#why{display:block;margin-top:8px}#guide p{margin:12px 0}#guide b{color:#006d63}#tags,select{max-width:100%;overflow-wrap:anywhere}#guide a{overflow-wrap:anywhere}#kits{margin:14px 0;padding:16px;background:#fff;border:1px solid #dce4e6;border-radius:15px}#tiles{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:7px}#tiles button{text-align:left;line-height:1.5;font-size:13px;padding:9px 11px}#tiles button small{display:block;font-size:12px}#tiles button.on small{color:#d5fff3}#quick{margin-top:14px;border-top:1px solid #dce4e6;padding-top:12px;overflow-wrap:anywhere}#quick p{margin:5px 0}#quick h3{font-size:16px}#quick .box{margin:10px 0}#tiles button{overflow-wrap:anywhere}@media(max-width:600px){#tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#kits{padding:10px}#tiles button{padding:7px}} .copyRules{background:#006d63;color:#fff}button,select,nav button,.box button{font-size:14px}select{appearance:none;padding-right:30px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23142d37' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center}#serverGuide{margin:14px 0;padding:16px;background:white;border:1px solid #dce4e6;border-radius:15px}#serverTiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:8px;margin-top:10px}#serverTiles button{text-align:left;font-size:14px}#serverTiles small{display:block}#serverTiles .on small{color:#d5fff3}#serverInfo{overflow-wrap:anywhere;margin-top:14px}#serverInfo p{margin:6px 0}#goControls{padding:10px 0}#serverInfo h3{font-size:16px}#serverInfo .box{margin:10px 0}#download{padding:7px 13px;border:1px solid #006d63;border-radius:9px;text-decoration:none;font-weight:600;font-size:14px}#download:hover{background:#e2f6ef}#filters,#files{display:flex;gap:6px;flex-wrap:wrap}#filters button{flex:1;white-space:nowrap;padding:9px 5px}#filterHelp{margin:8px 0;color:#41616b;font-size:14px}#ruleBody{max-height:48vh;overflow:auto;background:#f3f7f7;padding:15px;border-radius:10px}#fileNote{margin-top:12px}#map{margin:10px 0 16px}#map:empty{display:none}#rules summary{font-size:15px}#rules[open] summary{margin-bottom:12px}.badge{font-size:13px;padding:3px 8px;border-radius:6px;color:#006557;background:#dff6ef}.b1{color:#344bab;background:#edf1ff}.b2{color:#864607;background:#fff0d9}#detail h3{margin-top:8px}#detail .box h3{margin:0}#detail pre{font-size:15px}#list button{font-size:14px}#detail .box{margin-top:10px}#rules{scroll-margin-top:12px}#detail details{padding:10px 13px}#detail details p{margin:8px 0}#map button{min-width:0}@media(max-width:600px){#filters button{font-size:13px}#rules{padding:12px}#map{gap:4px}} #modules{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#modules[hidden],[hidden]{display:none!important}#modules button{font:13px ui-monospace,monospace}#fileNote{overflow-wrap:anywhere}#layers ol{padding-left:1.5em}#layers li{margin:.6em 0}#scopeHint{display:block;margin:6px 0 12px}#rules .row{margin:10px 0}#fileNote b{font-size:15px}#specLabel,#repoLabel{max-width:100%}#scopeHint strong{color:#006d63}#levels{display:flex;gap:6px;flex-wrap:wrap}#levelRow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}#levelHint{margin:7px 0 15px;color:#35605c;font-size:14px;max-width:76em}#levels button{padding:6px 16px}#levelRow b{color:#006d63}/* 工程手记 · 纸张、墨线和荧光笔 */
+:root{--ink:#253746;--blue:#215aa3;--green:#17634f;--paper:#fffdf6;--yellow:#ffe18a;--line:#687479;--hand:"Kaiti SC","STKaiti","KaiTi","Noto Serif CJK SC",serif;--edge:13px 5px 14px 6px / 5px 12px 6px 14px}
+html{background-color:#f9f6ec;background-image:radial-gradient(#b6bbae80 .85px,transparent 1px);background-size:18px 18px}
+body{background:none;color:var(--ink);padding-top:20px;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+header{justify-content:flex-start;gap:16px;border-bottom:1.6px solid var(--ink);padding-bottom:10px;border-radius:0 0 55% 1% / 0 0 3px 1px}
+header b{font:700 18px var(--hand);display:flex;align-items:center;gap:8px;color:var(--ink);letter-spacing:1px}
+header button{margin-left:auto}
+small,#filterHelp,#levelHint,#scopeHint,#intro{color:#47585d}
+small,#tiles button small{font-size:13px}
+.hero{display:flex;align-items:center;gap:26px;justify-content:space-between;padding:12px 0}
+.hero p{max-width:45em;margin:12px 0 0;font-size:15px;line-height:1.8}
+.hero svg{width:27%;max-width:265px;flex:none;overflow:visible}
+h1,h2{font-family:var(--hand);font-weight:800;letter-spacing:.02em;line-height:1.4}
+h1{font-size:clamp(25px,3.5vw,39px);margin:0}
+h1 span,h2,#levelRow b,.setup b{position:relative;isolation:isolate;display:inline-block}
+h1 span:before,h2:before,#levelRow b:before,.setup b:before,nav .sel:before{content:"";position:absolute;inset:57% -3px 1px;z-index:-1;background:var(--yellow);clip-path:polygon(1% 10%,43% 6%,99% 0,98% 21%,100% 84%,64% 93%,0 100%,2% 63%)}
+h1 span:before{top:53%;bottom:5%;transform:rotate(-2deg)}
+h2:before,.setup b:before{background:#bde9dc}
+#levelRow b,.setup b{font:700 17px var(--hand);color:var(--ink)}
+.setup{position:relative;padding:20px 24px 16px;background:var(--paper);border:1.7px solid var(--ink);border-radius:var(--edge);box-shadow:3px 4px 0 #e5dfcd}
+.setup:before,nav:before{content:"";position:absolute;top:-9px;right:8%;height:20px;width:82px;transform:rotate(4deg);background:repeating-linear-gradient(120deg,#f5ca61aa 0 5px,#f8d87faa 5px 9px);clip-path:polygon(1% 0,100% 0,97% 25%,100% 50%,98% 77%,100% 100%,0 100%,2% 60%,0 44%);pointer-events:none}
+#levelHint,#intro{font-size:14px;margin:6px 0 13px}
+#stack{border-block:1.4px dashed #9da8a7}
+#tip,#why{line-height:1.7}
+label{font-size:14px;max-width:100%}
+button,select,nav button span{background-color:var(--paper);color:var(--ink);border:1.4px solid var(--line);border-radius:10px 4px 11px 5px / 4px 9px 5px 10px}
+button:nth-child(even){border-radius:5px 12px 4px 11px / 11px 5px 10px 5px}
+button:not(:disabled):hover,select:hover{border-color:var(--blue);box-shadow:1px 2px 0 #245e9c55}
+button:disabled{cursor:default;opacity:.55}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #4688cb;outline-offset:3px}
+button.on,#next,.copyRules{background:var(--ink);color:white;border-color:var(--ink);box-shadow:2px 2px 0 #b6c8c7;font-weight:650}
+#levels .on,#scenes .on,#mode .on{background:var(--yellow);color:var(--ink);border:1.6px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+#levels .on{transform:rotate(-1.2deg)}
+#levels,#scenes,#mode,#filters{gap:9px}
+#levels button,#scenes button,#mode button{padding:6px 13px}
+details,article,nav,#kits,#serverGuide{background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--edge);box-shadow:2px 3px 0 #d9d6c8}
+summary{font-size:15px;line-height:1.65}summary::marker{color:var(--blue)}
+details details,#detail details,#kits,#serverGuide{box-shadow:none;border:1.3px dashed var(--line)}
+#filters{margin-top:22px}
+#filters button{font-size:15px;font-weight:650;border:1.6px solid var(--ink)}
+#filters .on{background:#bfe9d9;color:var(--ink);box-shadow:2px 3px 0 var(--ink)}
+#filters .on:nth-child(2){background:#cfe2ff}#filters .on:nth-child(3){background:#ffe1bb}
+#map{background:none;padding:0;gap:8px;margin:10px 0 24px}
+#map button{color:var(--ink);background:var(--paper);border:1.5px dashed var(--line);font-weight:550;padding:7px 2px}
+#map .active{background:#cde1ff;color:#193e72;border:2px solid var(--blue);transform:rotate(-.6deg)}
+#map i{font:22px var(--hand);color:var(--blue);transform:rotate(-6deg)}
+nav{position:relative;background:#fff9df;min-width:0}
+nav:before{right:calc(50% - 36px);width:72px;background:repeating-linear-gradient(45deg,#8ac8beaa 0 5px,#b8e4dbaa 5px 10px);transform:rotate(-4deg)}
+#count{font:700 16px var(--hand)}
+progress,input{accent-color:var(--green)}
+#list button{border:0;background:transparent;position:relative;isolation:isolate;padding:9px 7px}
+#list .sel{color:#184d94}
+nav .sel:before{inset:10% 0;background:#d7e7ff}
+nav button span{background:transparent;border-radius:49% 52% 45% 51%;padding:4px 5px}
+nav .sel span{border:1.6px solid var(--blue);color:var(--blue);transform:rotate(-6deg)}
+#detail{min-width:0;background-color:#fffef9}
+#detail h2{margin:13px 0 7px}
+#tags{display:block;color:var(--blue)}
+#detail h3{color:var(--green);font-size:15px;margin-top:16px}
+#detail .box h3{margin:0}
+.box,#ruleBody{background:#ebf3fc;border:1.4px solid #7890a7;border-radius:var(--edge)}
+.box.dark{background:#243744;color:#fffcf0;border-color:#162839;box-shadow:2px 3px 0 #aab5b8}
+.dark h3,#detail .dark h3{color:#bce8d6}
+.box button{color:inherit;background:transparent;border-color:currentColor;box-shadow:none}
+.box button:hover{color:var(--blue)}.dark button:hover{color:var(--yellow)}
+.gate{background:#e3f3e7;border:0;border-left:3px solid var(--green);border-radius:2px 9px 6px 3px}
+.gate b{font:700 17px var(--hand);color:var(--green);margin-bottom:4px}
+.gate b:before{content:"✓";margin-right:7px}
+.gate button{margin:6px 4px 0 0}
+footer{border-top:1px dashed #92a19e;padding-top:14px}
+a,#guide b{color:var(--blue)}
+@media(max-width:800px){
+.hero{gap:10px}.hero svg{width:22%}.hero p{font-size:14px}
+.setup{padding:16px 13px}#filters,#map{gap:5px}#map i{font-size:15px}
+#list button{width:auto;flex:none}nav #list{padding-bottom:4px}
+#filters button{font-size:13px;padding:9px 3px;white-space:normal}
+}
+@media(max-width:600px){
+header{gap:5px 9px}header small{order:3;flex-basis:100%}
+.hero{display:block;position:relative;padding:21px 0 18px}.hero svg{position:absolute;top:12px;right:0;width:17%;max-width:84px}
+h1{font-size:clamp(19px,5.2vw,26px);width:81%}
+#map button{font-size:12px}#map i{font-size:12px}
+#levelRow{gap:8px}#levels button{padding:6px 10px}
+#filterHelp{font-size:13px}.setup label{display:block}
+#stack .row,.setup>.row{align-items:flex-start;justify-content:flex-start}
+#detail h2{font-size:21px}#detail pre{font-size:14px}
+}
+@media(max-width:380px){.hero svg{display:none}h1{width:100%}#map{flex-wrap:wrap}#map button{min-width:40px}}
+</style>
+<header><b><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#263849" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6L25 3l3 24-20 2z" fill="#ffdc74"/><path d="M10 6l3 21M4 11l5-1m-4 7 5-1m-4 7 5-1M14 11l8-1m-7 5 7-1"/></svg>AI 全栈开发手册</b><small>Claude Code · GPT（Codex CLI）　/　离线版</small><button onclick="openRules()">项目规则</button></header>
+<div class="hero"><div><h1><span>AI 开发流程</span> · 逐步调用指南</h1>
+<p>选择任务模式和开发场景。把【】替换为实际内容，标有「终端」的命令在项目根目录执行，其余指令发到 AI 会话。</p>
+</div><svg viewBox="0 0 300 145" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" stroke="#263849" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="2.5">
+<path d="M15 123Q99 112 274 122M35 128Q100 119 247 127" stroke="#c8c8b5" stroke-width="4"/>
+<g transform="rotate(-4 132 70)">
+<path d="M50 99L52 24Q52 14 62 15L206 17Q214 17 214 25L211 103Z" fill="#b1d4ef"/>
+<path d="M60 93L61 24 204 26 202 94Q119 92 60 93Z" fill="#fffef8"/>
+<path d="M62 39Q134 38 204 41" stroke-width="1.8"/>
+<path d="M69 32h1m6 0h1m6 0h1" stroke="#215aa3" stroke-width="3.7"/>
+<path d="M52 99L30 114L193 118L211 103Q139 100 52 99Z" fill="#e2eff5"/>
+<path d="M30 114l3 6q71 4 160 4l18-16v-5l-18 15Z" fill="#8eafc5"/>
+<path d="M64 105l-8 5m17-5-7 5m17-5-6 5m8 0 7-5m54 7 6-5m4 5 6-5m4 5 6-5m3 6 6-5m-78-1 29 1-3 5-33-1Z" stroke-width="1.5"/>
+<path d="M96 58L81 69l15 10m18-26-10 31m18-24 13 11-14 9" stroke="#225fa7" stroke-width="4"/>
+<path d="M151 57l29 1m-30 10 20 1m-19 9 33 2" stroke="#278265" stroke-width="3"/>
+</g>
+<g transform="rotate(10 203 35)">
+<path d="M184 16l48-3 1 35-11 10-38 2z" fill="#ffe18a"/>
+<path d="M221 57l1-10 11 1" fill="#f6bd55"/>
+<path d="M196 35l9 8q7-12 16-19" stroke-width="3.7" stroke="#216857"/>
+</g>
+<path d="M263 85q27-9 22 9-3 11-22 11" fill="#fffcef"/>
+<path d="M267 90q17-6 12 3-3 5-13 6" fill="#f7f4e9" stroke-width="1.6"/>
+<path d="M221 80q1 35 10 39 14 6 30-1 6-4 8-38z" fill="#9ddbc7"/>
+<ellipse cx="245" cy="80" rx="24" ry="6" fill="#fffdf6"/>
+<path d="M227 83q18-7 35 0-16 5-35 0" stroke-width="1.2" fill="#86634b"/>
+<path d="M234 95v2m18-2v2m-15 6q6 8 12-1M238 67c-11-9 9-11 1-20m12 20c-7-7 11-13 2-23" stroke-width="2.2"/>
+<path d="M11 60q13 0 14-16 3 15 13 16-12 2-13 15-2-13-14-15Zm249-38q10 0 11-12 2 11 11 13-10 1-12 11-1-10-10-12Z" fill="#ffdc65" stroke-width="1.9"/>
+<path d="M24 24l12 7m-5-19 11 11M8 99l17-4m-10-7 12 1m253-32 8-7m-3 16 10-2" stroke="#2263a9" stroke-width="2.6"/>
+<g transform="rotate(6 174 133)">
+<path d="M106 137l15-7 82-1 1 10-82 1Z" fill="#ffdf77" stroke-width="1.8"/>
+<path d="M107 137l7-3 1 4z" fill="#263849"/><path d="M121 130l4 4-3 6m4-5 68-1m0-5 1 10" stroke-width="1.4"/>
+<path d="M203 129q11-2 10 6 0 5-9 4z" fill="#ec9277" stroke-width="1.8"/>
+</g></svg>
+</div><section class="setup"><section id="levelRow"><b>任务模式</b><div id="levels" role="group" aria-label="任务模式"><button id="lightBtn" onclick="setLevel(true)">轻量任务</button><button id="standardBtn" onclick="setLevel(false)">标准任务</button></div></section>
+<p id="levelHint"></p>
+<b>01　开发场景</b><div id="scenes"></div><p id="intro"></p><div class="row"><div><b>02　开发范围</b><div id="mode"></div></div><div><b>03　技术栈与客户端</b><br><label>客户端　<select id="client"><option>Claude Code</option><option>GPT（Codex CLI）</option></select></label><label id="back">服务端　<select id="lang"><option>Node.js</option><option>Node.js + Fastify</option><option>Go</option><option>Python</option></select></label></div></div>
+<div class="row" style="margin-top:12px"><label id="visual">界面　<select id="design"><option>按已确认设计稿还原</option><option>需要设计探索</option><option>无设计变更</option></select></label><label id="specLabel">本次开发目标　<select id="specScope"><option>完成全部任务</option><option>只完成部分任务</option><option>开发已完成，进行整体验收</option></select></label></div><small id="scopeHint"></small>
+<div id="goControls" hidden><label><input id="concurrent" type="checkbox"> 涉及 Go 并发或共享状态</label>　<label id="jbLabel">Modern Go　<select id="jb"><option>JetBrains 插件</option><option>独立 Skill</option></select></label></div>
+<div id="stack"><div class="row"><label>前端　<select id="fw"><option>React + Vite</option><option>Next.js 15</option><option>Next.js 16.0–16.2</option><option selected>Next.js 16.3+</option><option>Next.js 其他版本</option></select></label><label id="routeLabel">目标路由　<select id="router"><option>App Router</option><option>Pages Router</option></select></label><label id="cacheLabel">缓存任务　<select id="cache"><option>不调整缓存</option><option>迁移到 Cache Components</option><option>已启用，优化首屏或导航</option></select></label><label><input type="checkbox" id="trace"> 排查浏览器性能</label></div><small id="why"></small></div>
+<label id="spLabel">Claude Code · Superpowers　<select id="sp"><option>插件</option><option>独立 Skills</option></select></label><br><small id="tip"></small></section><details id="rules"><summary>首次配置 · 复制 CLAUDE.md 和 AGENTS.md 项目规则</summary>
+<div class="row"><label id="repoLabel">仓库结构　<select id="repo"><option>单体项目</option><option>Monorepo 多模块项目</option></select></label><small id="repoHelp"></small></div>
+<div id="modules" hidden></div>
+<div class="row"><div id="files"></div><button class="copyRules" onclick="copyText(this,'ruleBody')">复制项目规则</button></div>
+<p id="fileNote"></p><pre id="ruleBody"></pre>
+<small>保存后，在目标目录开启新会话，核对 AI 实际读取的规则和计划执行的检查。规则不会安装工具或替代 CI。</small></details>
+<details id="layers"><summary>工具分工 · 五层职责与调用时机</summary>
+<ol><li><b>项目规范</b>　CLAUDE.md 和 AGENTS.md 约定协作方式，constitution.md 记录长期工程原则。</li>
+<li><b>开发流程</b>　Spec Kit 负责需求、规划、任务、实现和整体验收。沿用已确认的方案和任务清单。</li>
+<li><b>工程方法</b>　Superpowers 负责定位故障、在实现中执行 TDD、请求审查、核实反馈和完成前验证。</li>
+<li><b>技术栈专项</b>　根据改动使用 React、Fastify、Go 或缓存专项技能。Next.js 以项目版本文档为准。需要探索界面时用 Impeccable。</li>
+<li><b>外部工具与验证</b>　用 Figma 读取设计稿，Playwright 走查页面，DevTools 分析运行时问题，gopls 查引用，Context7 查文档，Sentry 观察线上异常。</li></ol>
+<small>这五层说明各工具负责什么。实际操作顺序以当前场景的手动步骤为准。</small></details>
+<div id="filters"></div><p id="filterHelp"></p><div id="map"></div>
+<main><nav><div class="row"><b id="count"></b><button id="reset">清空勾选</button></div><progress id="bar"></progress><div id="list"></div></nav>
+<article id="detail"></article></main><details id="lookup"><summary>工具速查 · 查看使用场景和备用指令</summary><section id="serverGuide"><div class="row"><b>后端工具速查 · Fastify 与 Go</b><small>选择工具可查看指令，切换服务端可加入流程</small></div><div id="serverTiles"></div><div id="serverInfo" hidden></div></section>
+<section id="kits"><div class="row"><b>Next.js · 七项工具速查</b><small>核对时最新稳定版 16.5.1 · 2026-12-13　<a href="https://github.com/vercel/next.js/releases/tag/v16.5.1">稳定版说明</a></small></div>
+<div id="tiles"></div><div id="quick" hidden></div></section>
+<details id="guide"><summary>框架版本与工具选择说明</summary>
+<p><b>React Best Practices</b>　改组件、数据请求、渲染频率或依赖体积时用。只改文案或静态样式可跳过。</p>
+<p><b>Next.js 官方最佳实践</b>　涉及 SSR、静态生成、缓存、SEO 或路由时先核实版本。官方已将 next-best-practices 的知识移入框架文档，不再提供同名独立技能。16.3+ 可结合 next dev 生成的 AGENTS.md 或 CLAUDE.md。</p>
+<p><b>Next DevTools MCP</b>　16+ 本地开发服务运行后，用于定位构建、渲染、Hydration 和路由错误。15 项目改查开发日志与浏览器控制台。</p>
+<p><b>Cache Components 专项</b>　选择 16.3+ 和 App Router 后可用。先确认项目版本与技能兼容。迁移选 adoption，已启用且需要改进首屏或导航选 optimizer。普通功能迭代默认跳过。混合项目按目标路由选择，并评估全局配置影响。</p>
+<p><b>Playwright CLI</b>　用真实浏览器走用户流程、核对截图和断言。<b>Chrome DevTools MCP</b>　在页面卡顿、LCP 或布局偏移异常时录制性能轨迹。勾选“排查浏览器性能”后显示诊断与复测步骤。</p>
+<p><b>其他任务</b>　需求与任务拆解用 Spec Kit。按稿还原用 Figma MCP，设计探索用 Impeccable。复现故障、测试驱动、审查和完成验证分别使用 Superpowers 对应技能。</p>
+</details></details>
+<details><summary>按需查文档 · Context7</summary>仅当本地类型、源码和随包文档仍无法确认某个版本的 API 或迁移行为时使用。可在对话中请求 Context7 查询依赖及锁定版本，核对官方来源。无法确认版本时保留疑问。</details>
+<details><summary>独立自动化 · Sentry 日报与发布监控</summary>用调度器每天触发一次 Agent，通过只读 Sentry MCP 汇总新增异常、影响范围与趋势。生产告警由 Sentry 单独配置，重要发布后按需核查。安装 MCP 不会创建定时任务。本手册未开启任何调度。</details>
+<details><summary>官方资料　·　核对版本与安装方式</summary><a href="https://github.github.io/spec-kit/integrations/claude.html">Spec Kit · Claude Code</a>　<a href="https://github.github.io/spec-kit/integrations/codex.html">Spec Kit · Codex CLI</a><p id="links"></p></details>
+<small>这是操作指引。复制命令不会执行，勾选仅记录本页进度，不代表测试通过。刷新页面将重置进度。</small>
+
+<script>
+const $=id=>document.getElementById(id), modes=['全栈','仅前端','仅后端'], scenes=['新项目初始化','新增独立功能','已有功能迭代','Bug 修复','代码重构','性能优化','已有项目首次接入']
+let scene=2,mode=0,pos=0,done=new Set(),steps=[]
+let light=false,standardScene=2
+function setLevel(next){
+ if(light===next)return
+ if(next){standardScene=scene;if(scene===0||scene===6)scene=2}
+ else scene=standardScene
+ light=next;filter=0;pick=-1;serverPick=-1;jump(0)
+}
+
+let filter=0,allSteps=[],ruleFile=-1
+let moduleKey='root'
+function selectModule(id){moduleKey=id;renderRules()}
+function partial(){return !light&&scene<3&&$('specScope').selectedIndex===1}
+function selectScope(){filter=0;jump(0)}
+const types=['手动执行','AI 自动执行','按需执行']
+function openRules(){$('rules').open=true;$('rules').scrollIntoView({block:'start'})}
+function fileChoice(n){ruleFile=n;renderRules()}
+function renderRules(){
+ const cod=ruleFile===-1?$('client').selectedIndex:ruleFile,lang=$('lang').value
+ const files=['CLAUDE.md','AGENTS.md']
+ $('files').innerHTML=files.map((t,i)=>'<button class="'+(cod===i?'on':'')+'" onclick="fileChoice('+i+')">'+t+'</button>').join('')
+ const mono=$('repo').selectedIndex===1
+ const modules=[['root','根目录']]
+ if(mode!==2)modules.push(['web','apps/web'],['ui','packages/ui'])
+ if(mode!==1)modules.push(['api',lang==='Go'?'services/go':'apps/api'])
+ if(!mono||!modules.some(m=>m[0]===moduleKey))moduleKey='root'
+ const folder=modules.find(m=>m[0]===moduleKey)[1]
+ $('modules').hidden=!mono
+ $('modules').innerHTML=modules.map(([k,label])=>'<button data-dir="'+k+'" class="'+(moduleKey===k?'on':'')+'" aria-pressed="'+(moduleKey===k)+'" onclick="selectModule(this.dataset.dir)">'+label+'</button>').join('')
+ $('repoHelp').textContent=mono?'先复制根目录规则，再分别复制需要的模块。目录按实际仓库调整。':'一个文件包含通用规则和当前技术栈规则。'
+ $('fileNote').innerHTML='建议合并到 <b>'+(moduleKey==='root'?'':folder+'/')+files[cod]+'</b>，保留已有约定。'+(mono&&moduleKey!=='root'?'在模块目录核对根规则和模块规则是否都已加载。':'')
+ const rules=['## AI 开发与验收约定',
+ cod?'- 在 Codex CLI 中按任务需要使用已安装的技能。若技能未加载，按本文件的要求执行，并说明实际采用的方法。':'- 在 Claude Code 中按任务需要使用已安装的技能。若插件或权限限制导致技能无法加载，按本文件的要求执行，并说明实际采用的方法。',
+ '- 开始前先读仓库规范、项目工程原则和本次需求。已有项目接入时只整理目标功能，区分现有行为与待确认的业务规则。',
+ '- 使用 Spec Kit 迭代前核对 .specify/feature.json 和环境变量 SPECIFY_FEATURE_DIRECTORY 指向的实际功能目录。切换 Git 分支后也要核对。确认 spec.md、plan.md、tasks.md 属于目标功能。目录不符时先暂停，确认后再切换。缺少文档时按需补齐，不覆盖其他功能。',
+ '- 修改已有功能前，核对现有代码、调用方与测试，区分要修改和要保留的行为。只改本次任务涉及的内容。范围不清或规则冲突时先询问。',
+ '- 以项目锁定的依赖版本、现有测试脚本和 CI 配置为准。优先读本地文档，仍有疑问时再查对应版本的官方资料或 Context7。不要自行升级依赖。',
+ '- 仅在任务相关时使用已授权的 MCP。无法使用时说明原因和替代检查，不要声称已经调用。',
+ '','### 任务模式',
+ '- 轻量任务适用于目标明确、范围小、风险低且容易验证的修改。直接实现，不要求生成 Spec、Plan 或 Tasks。自查修改范围，按需发起独立审查。',
+ '- 标准任务适用于完整需求或高风险改动。标准需求开发走 Spec Kit 流程，并进行独立代码审查。修复、重构和性能优化沿用对应专项流程。',
+ '- 如果发现涉及权限、资金、数据迁移、跨服务变更或超出约定范围，先暂停并说明影响，确认后按标准任务处理。',
+ '- 两种模式都要执行与改动匹配的测试和完成前验证。',
+ '- 标准需求开发由 Spec Kit 管理需求、方案和任务。已有可用的 plan.md 与 tasks.md 时直接沿用，不再用其他技能重复规划。',
+ '- 只执行已确认的任务。共享 Spec 分阶段交付时，按任务编号核对当前范围，保留其他人的任务和状态。整个功能完成后再执行 Converge。',
+ '- 新增、迭代、修复、重构和性能优化都按实际改动调用专项技能。跨模块时核对各目标目录的规则。',
+ '','### 代码设计与质量',
+ '- 优先复用现有实现，避免重复造轮子。',
+ '- 新增抽象前，先判断能否通过简化现有代码解决问题。',
+ '- 保持业务逻辑与框架、数据库、外部服务之间的边界清晰。',
+ '- 优先通过类型系统约束非法状态。',
+ '- 涉及重复请求、消息重试和异步任务时，检查幂等性。',
+ '- 优先修复问题的根本原因，避免通过临时补丁掩盖问题。',
+ '- 测试应验证外部可观察的行为，避免依赖内部实现细节。',
+ '- 重构前确认现有行为并运行相关测试，确认测试通过后再改动，重构后验证行为保持一致。',
+ '- Code Review 时检查不必要的复杂度、重复代码和过度设计。',
+ '','### 任务与测试',
+ '- 生成任务清单时列出实现、测试与回归任务，并说明依赖关系。保留已完成的历史记录。任务拆分阶段不要写业务代码。',
+ '- 业务行为变更采用 TDD。使用 Spec Kit 时，在 spec.md 中明确测试要求，在 tasks.md 中将测试排在对应实现之前。在 Implement 内部复用已有测试任务，不另建重复任务。用 test-driven-development 先写测试，确认因预期原因失败，再实现并复测。',
+ '- 纯样式、文案和静态布局调整以视觉验收为主。E2E 测试按需执行，项目没有相关用例时不默认要求新增。',
+ '- 修复 Bug 先复现并定位根因，优先建立失败用例，修复后重跑该用例并检查受影响的功能。',
+ '- 性能优化前先记录基线，在相同环境和负载下复测，提供修改前后的测量结果。',
+
+ '- 仅对已确认的范围执行任务。遇到无关改动请保留。未经明确授权，不推送、合并、发布或修改生产数据。']
+ const commonEnd=rules.length
+ if(mode!==2){
+ rules.push('','### 前端工程约束',
+ '- 优先复用现有组件、设计变量、Hooks 和公共工具。',
+ '- 新增依赖前，优先考虑复用现有实现，并评估对打包体积和维护成本的影响。',
+ '- 修改异步请求时，检查请求取消、重复请求和响应乱序。',
+ '- 修改共享状态时，检查订阅范围和不必要的重新渲染。',
+ '- 使用定时器、事件监听和 WebSocket 时，确保正确释放资源。',
+ '- 涉及实时数据时，检查消息顺序、重复消息和断线恢复。',
+ '- 涉及用户交互时，检查加载、空数据、异常和权限不足等状态。',
+ '- 修改组件、请求或渲染逻辑时，参考 vercel-react-best-practices，检查渲染开销和串行请求。纯文案修改跳过无关检查。',
+ '- 需要设计探索时，先用 Impeccable 提出方案，等待人工确认再规划和实现。有确认稿时，按稿还原。列出设计稿未说明的状态，不擅自改版。',
+ '- 项目明确要求或关键流程受到影响时，运行相关的现有 E2E 用例。没有现成用例时，根据风险选择其他验证方式或补写用例。',
+ '- 需要验证页面交互或复现浏览器问题时，再用 Playwright 进行功能验收。设计稿走查单独进行。没有实际访问页面时，不声称浏览器验收通过。')
+ if($('fw').selectedIndex)rules.push('- 先核对 Next.js 实际版本和目标路由，优先读 node_modules/next/dist/docs/。按 App Router 或 Pages Router 分别检查数据获取、渲染、缓存与 SEO。只有相关改动才检查组件边界、Hydration 和用户数据隔离。未经确认不迁移缓存机制。')
+ }
+ const webEnd=rules.length
+ if(mode!==1){
+ rules.push('','### 后端工程约束 · '+lang,
+ '- 修改接口前检查现有调用方、接口契约和向后兼容性。',
+ '- 涉及外部请求时，检查超时、取消、重试及失败处理。',
+ '- 涉及并发任务时，检查并发上限、资源释放和异常退出。',
+ '- 涉及数据库变更时，检查索引、事务边界、迁移兼容性和回退方案。',
+ '- 涉及消息消费或异步任务时，检查重复处理、失败重试和幂等性。',
+ '- 涉及缓存时，检查缓存键、有效期、失效机制及用户数据隔离。',
+ '- 涉及关键业务流程时，检查日志、错误监控和链路追踪。',
+ '- 禁止在日志中记录密钥、访问令牌及敏感用户数据。',
+ '- 接口变更时，按项目脚本执行受影响的契约和集成测试。核对状态码、响应内容、权限、边界值和错误处理，说明哪些依赖使用了模拟数据。只使用隔离的测试环境。')
+ if(lang.startsWith('Node'))rules.push('- Node.js 改动涉及异步调用时，检查异常传播及事件循环阻塞。')
+ if(lang.includes('Fastify'))rules.push('- 参考 fastify-best-practices 检查路由、插件作用域、Schema 和错误响应。用 fastify.inject() 验证接口，测试结束关闭应用。将真实网络联调单独记录。')
+ if(lang==='Go')rules.push('- 按 go.mod 和 CI 工具链选择兼容的 Go 写法，参考 use-modern-go。跨包变更可用 gopls MCP 查定义与调用方。对受影响的包执行 go test 和 go vet。','- 涉及并发时参考 go-concurrency，检查 goroutine 退出、channel 关闭、锁和共享状态。在支持的环境对相关包运行 go test -race，注明未覆盖的并发路径。')
+ if(lang==='Python')rules.push('- 用项目现有的 Python 环境进行类型检查和测试。涉及异步逻辑时检查阻塞调用、取消和资源释放。')
+ }
+ const apiEnd=rules.length
+ rules.push('','### 代码审查',
+ '- 对照目标分支审查本轮已提交的变更，并单独检查暂存区、未暂存的修改和新增的未跟踪文件。排除无关改动。范围不清时先确认，无法读取的部分标为未审查。',
+ '- 收到 Code Review 意见后，用 receiving-code-review 对照需求、代码和测试逐项核实。只修复已确认且在授权范围内的问题。不成立的意见说明依据，无法判断时先确认。',
+ '- 修复后复测。涉及重大修改时，重新审查受影响的代码。',
+ '','### 完成前验证',
+ '- 未发起独立审查的轻量任务在自查后直接执行完成前验证。已发起审查时，在处理完意见后执行。无需等待再次指令。已安装 Superpowers 时使用 verification-before-completion。',
+ '- 对照验收标准检查本次新增或修改的功能，并对受影响的已有功能做回归测试。',
+ '- 本轮针对最终代码重新运行必要的类型检查、Lint、测试和构建。核对完整输出和退出状态，不用上一轮结果代替本轮验证。',
+ '- 列出本地实际运行的命令和结果。检查失败时说明原因。本次需要但未执行的检查标为“未验证”并说明原因。不要根据本地结果推断 CI 或发布状态。')
+ const ui=['### 公共 UI 组件','- 修改公共组件前，核对调用方、属性和事件契约，保留既有默认行为。','- 复用组件和设计变量。需要设计探索时，先确认设计方向再实现。','- 组件、Hooks 或渲染逻辑变化时，使用 vercel-react-best-practices。检查键盘操作、焦点、响应式布局和组件状态。',rules.find(t=>t.startsWith('- 新增依赖前'))||'', '- 按项目现有组件测试或 Storybook 验证受影响的状态，按需对照设计稿。']
+ const parts={root:rules.slice(0,commonEnd).concat(rules.slice(apiEnd)),web:rules.slice(commonEnd,webEnd),api:rules.slice(webEnd,apiEnd),ui}
+ $('ruleBody').textContent=(mono?parts[moduleKey]:rules).join('\n').trim()
+}
+// 只负责分类：步骤文本统一在 build() 中维护。
+// auto：AI 按项目规则自动执行，prompt 显示要做的检查，原指令作为「手动补查」备用。
+// extra：按需执行。cond：用户勾选后在标准流程中必做，轻量任务中按需。
+function classify(list,scene){
+ const lang=$('lang').value
+ const cond={browser:'页面交互发生变化、需要复现浏览器问题，或已有测试没有覆盖用户操作时。',perfbase:'排查加载慢或卡顿时。',perfend:'性能改动后复测时。',parallel:'涉及并发和共享状态时。'}
+ const extra={browser:cond.browser,fill:'仅在 Converge 向 tasks.md 追加了新任务时执行。',init:'首次建立设计规范时。',audit:'检查可访问性或响应式布局时。',critique:'需要交互评审时。',polish:'已确认需要调整界面时。',runtime:'出现 Next.js 运行时错误时。',gopls:'查找跨包引用或诊断时。',e2e:'如果每次发版都要手动重复同一组操作，或者同一个 Bug 容易再次出现，就把这些操作写成自动化测试。'}
+ const auto={location:scene===6?'补建 Spec 后、切换到「已有功能迭代」前。':'修改已有 Spec 和执行后续 Spec Kit 命令前。',receive:'收到审查意见时。没有意见就直接进入完成前验证。',nextdocs:'涉及路由、渲染、缓存或 SEO 时，在规划或修改前核对版本。',impact:'修改需求前分析调用方和兼容风险。',react:'修改 React 组件、Hooks 或数据请求时。纯文案改动可跳过。',modern:'写 Go 代码前核对版本。',fastify:'变更接口时检查插件、校验与响应。',api:'实现接口后运行受影响的测试。',verify:'Code Review 结束并处理完审查意见后，由 AI 主动执行一次。',compare:scene===5?'优化完成后，用原条件复测。':'重构完成后，核对行为是否一致。'}
+ const check={nextdocs:'按实际版本和路由查阅 Next.js 文档，只核对本次涉及的渲染、缓存、组件边界和 SEO 规则。',impact:'对比原有功能和新需求，说明受影响的调用方、接口和需要保留的行为。',react:'按当前框架核对组件边界、数据请求、重渲染和依赖体积。',fastify:'核对插件作用域、请求校验、错误处理和响应字段。',modern:'核对 go.mod 与 CI 工具链，避免使用当前版本尚不支持的 API。',api:'依据仓库脚本验证正常请求、权限、边界值和错误响应。'+(lang.includes('Fastify')?'用 fastify.inject() 验证路由。':lang==='Go'?'运行 go test 和 go vet，并发变更按需运行 go test -race。':'列出模拟依赖和未验证项。'),verify:'针对最终代码重新运行必要的类型检查、Lint、测试和构建。按验收标准验证本次变更和受影响的已有功能。E2E 按需执行。'}
+ return list.map(x=>{
+  const kind=x.id in auto?1:x.id in extra?2:0,prompt=check[x.id]||x.prompt
+  return {...x,kind,prompt,when:auto[x.id]||extra[x.id]||'',cond:cond[x.id],fallback:x.skill||(prompt!==x.prompt?x.prompt:'')}
+ })
+}
+function selectFilter(n){filter=n;jump(0)}
+function goItem(id){let x=allSteps.find(t=>t.id===id);if(x){filter=x.kind;jump(allSteps.filter(t=>t.kind===filter).indexOf(x))}}
+function serverTools(){
+ const cod=$('client').selectedIndex===1
+ const skill=n=>(cod?'$':'/')+n+' '
+ const modern=cod?'$use-modern-go ':$('jb').selectedIndex===1?'/use-modern-go ':'/modern-go-guidelines:use-modern-go '
+ return [
+ {id:'fastify',title:'检查 Fastify 接口设计',name:'Fastify Best Practices',brief:'路由、插件、参数校验与接口测试',tags:'Fastify · fastify-best-practices',input:'受影响的路由、插件路径和接口约定。',how:'新增或修改 Fastify 接口时，在写代码前检查。仅修改业务内部逻辑时可跳过。先输入技能名，再附上要检查的文件路径。',prompt:skill('fastify-best-practices')+'请先检查项目使用的 Fastify 版本。阅读【路由和插件路径】，说明哪些路由会受到本次修改影响。检查插件注册顺序、钩子的生效范围、请求参数校验、响应字段和错误处理。列出需要用 fastify.inject() 验证的正常和异常请求，以及预期的状态码和响应内容。先给建议，不改代码。',gate:'确认校验规则、响应格式和权限检查与接口约定一致。实现后用 inject() 验证，并单独检查真实外部依赖。',url:'https://github.com/mcollina/skills/tree/main/skills/fastify'},
+ {id:'modern',title:'核对 Go 版本与写法',name:'Modern Go Guidelines',brief:'按 go.mod 选择可用的语言特性',tags:'JetBrains · use-modern-go',input:'目标包路径、所属模块的 go.mod 和现有代码。',how:'写 Go 代码或重构前使用。Claude Code 按 JetBrains 插件或独立 Skill 切换命令。Codex CLI 按 $ 补全显示的技能名调用。',prompt:modern+'请找到【目标包路径】所属的 go.mod，核对项目要求的 Go 版本和 CI 使用的工具链。只针对本次任务，说明哪些写法可以用标准库简化，哪些新 API 超出了项目支持的版本。保留现有行为，不升级 Go，也不要改动无关文件。',gate:'确认建议的 API 在项目最低支持版本中可用。修改后用项目指定的工具链编译并运行相关测试。',url:'https://github.com/JetBrains/go-modern-guidelines'},
+ {id:'parallel',title:'检查 Go 并发逻辑',name:'Go Concurrency',brief:'goroutine、channel、锁与数据竞争',tags:'Go · go-concurrency',input:'涉及并发的函数、共享数据及任务退出条件。',how:'改动 goroutine、channel、锁或并行任务时勾选“涉及 Go 并发或共享状态”。纯串行逻辑可跳过。',prompt:skill('go-concurrency')+'请检查【目标包或函数】中的并发逻辑。逐一说明 goroutine 由谁启动、何时退出，channel 由谁发送和关闭，共享数据由谁读写。检查提前返回、任务取消和高负载时是否可能发生阻塞、泄漏、死锁或数据竞争。指出代码位置和触发条件，并给出复现与测试方案。',gate:'明确每个任务如何退出。修改后重跑涉及并发的测试，并在支持的环境中运行 go test -race。只报告实际覆盖的并发路径。',url:'https://github.com/cxuu/golang-skills/tree/main/skills/go-concurrency'},
+ {id:'gopls',title:'查找 Go 代码的引用关系',name:'gopls MCP',brief:'跨包引用、接口实现与代码诊断',tags:'Go 官方 · gopls MCP（实验性）',input:'已连接的 gopls MCP、Go 工作区和符号名称。',how:'修改已有 Go 接口、排查编译错误或跨包重构前，在对话框直接发送请求。没有现成代码时跳过。',prompt:'请通过 gopls MCP 确认当前工作区，并列出可用的查询工具。定位【包路径与符号名】的定义、主要引用和相关接口实现。按包列出可能受影响的文件，说明哪些调用方需要一起修改。记录现有诊断结果。如果无法查询，说明缺少什么信息，不要把查询失败当成没有引用。',gate:'核对定义位置和调用方。修改后再次查看诊断结果，区分原有问题和新增问题，再运行受影响包的测试。',url:'https://go.dev/gopls/features/mcp'}
+ ]}
+let serverPick=-1
+function chooseServer(i){serverPick=serverPick===i?-1:i;showServer()}
+function showServer(){
+ const backend=mode!==1,go=backend&&$('lang').value==='Go'
+ $('serverGuide').hidden=!backend;$('goControls').hidden=!go;$('jbLabel').hidden=$('client').selectedIndex===1
+ if(!backend)return
+ const tools=serverTools(),index=t=>allSteps.findIndex(x=>x.id===t.id)
+ $('serverTiles').innerHTML=tools.map((t,i)=>'<button class="'+(serverPick===i?'on':'')+'" aria-expanded="'+(serverPick===i)+'" onclick="chooseServer('+i+')">'+t.name+'<small>'+t.brief+'</small><small>'+(index(t)<0?'按需查看':types[allSteps[index(t)].kind])+'</small></button>').join('')
+ $('serverInfo').hidden=serverPick<0
+ if(serverPick<0)return
+ const t=tools[serverPick],k=index(t)
+ $('serverInfo').innerHTML='<div class="row"><h3>'+t.tags+'</h3><button onclick="chooseServer('+serverPick+')">收起</button></div><p>'+t.how+'</p><p><b>准备材料　</b>'+t.input+'</p><div class="box dark"><div class="row"><b>'+(t.id==='gopls'?'MCP · 对话请求':$('client').value+' · 完整指令')+'</b><button onclick="copyText(this,&quot;serverPrompt&quot;)">复制指令</button></div><pre id="serverPrompt"></pre></div><p><b>验收　</b>'+t.gate+'</p><div class="row"><a target="_blank" rel="noopener" href="'+t.url+'">查看原文</a>'+(k<0?'<small>'+ (t.id==='fastify'?'请选择 Node.js + Fastify':t.id==='parallel'?'选择 Go 并勾选并发检查':'请选择 Go')+'</small>':'<button onclick="goItem(allSteps['+k+'].id);document.getElementById(&quot;detail&quot;).scrollIntoView()">进入流程步骤</button>')+'</div>'
+ $('serverPrompt').textContent=t.prompt
+}
+function lightSteps(list,scene,mode){
+ const byId=id=>list.find(x=>x.id===id)
+ const out=[]
+ const area=['','只修改前端。','只修改后端。'][mode]
+ const task=['','请在【位置】增加【功能与验收条件】。','请把【位置】调整为【预期效果】。','请复现【问题与触发条件】，定位根因并修复。','请重构【局部代码与目标】，保持对外行为不变。','请先测量【目标操作和指标】，优化已定位的瓶颈并按原条件复测。'][scene]
+ const lead=['','实现小功能','完成局部修改','修复局部问题','小步重构','优化局部性能'][scene]
+ const input=['','目标位置、行为和验收条件。','需要修改的位置和预期结果。有设计稿时附上链接或截图。','复现步骤、实际表现和预期结果。','目标代码和必须保持的行为。','可复现的操作、测量条件和目标指标。'][scene]
+ out.push({id:'direct',kind:0,g:0,title:lead,tags:'轻量任务 · 直接发给 AI',input,how:'只需发送下面一条指令。发现影响范围扩大时，先确认是否改用标准任务。',prompt:'轻量任务。'+area+task+'只改相关内容，完成自查和验证，报告结果。',gate:'核对实际变更和验证结果。失败或未验证的项目要说明原因。'})
+ const auto=(id,g,title,when,prompt,gate)=>out.push({id,g,kind:1,title,when,tags:'AI · 项目规则',prompt,gate})
+ auto('boundary',0,'核对改动范围','开始修改前。','确认目标、调用方和验收条件。涉及权限、资金、数据迁移或跨服务改动时暂停，说明风险并建议切换到标准任务。','范围清楚，能独立验证。')
+ if(scene===3)auto('repro',0,'复现并定位故障','修复前。','使用 systematic-debugging 复现问题并定位根因。优先建立失败用例，修复后按原步骤复测。','修复前能复现，修复后不再出现。')
+ const devtools=scene===5&&byId('base')&&byId('base').tags.includes('Chrome DevTools')
+ if(scene===4||scene===5)auto('baseline',0,scene===4?'确认现有行为':'记录性能基线','修改前。',scene===4?'先运行相关测试，缺少覆盖时补充现有行为测试。':'固定环境、数据和负载，记录指标与波动。'+(devtools?'前端页面用 Chrome DevTools MCP 录制性能轨迹。':''),'保留改动前的记录，便于复测。')
+ for(const id of ['nextdocs','react','modern','fastify','gopls','parallel','runtime','perfbase','perfend','browser','e2e']){
+  const x=byId(id);if(!x)continue
+  if(id==='browser')out.push({...x,kind:2,when:x.cond,prompt:x.prompt.split(' ')[0]+' 打开【测试地址】，按本次验收条件检查改动和相关交互，列出结果。',how:'只在需要真实浏览器验证时使用。'})
+  else if(x.cond)out.push({...x,kind:2,when:x.cond})
+  else out.push(x)
+ }
+ auto('local',mode===2?3:2,'实现与测试','只处理本轮改动。','行为改变时用 test-driven-development，先确认测试因预期原因失败，再实现并复测。纯样式、文案或静态布局以视觉验收为主。','行为测试或视觉检查有可核对的结果。')
+ for(const id of ['api','compare'])if(byId(id))out.push(byId(id))
+ auto('self',4,'自查本次改动','实现后，完成前验证之前。','检查修改范围、意外变更和受影响的已有功能。保留他人的工作。','未越界，回归风险已说明。')
+ out.push({...byId('review'),kind:2,when:'需要独立复核或团队要求审查时。'})
+ out.push(byId('receive'),{...byId('verify'),when:'自查后自动执行。若发起了独立审查，先处理审查意见。'})
+ return out
+}
+function build(mode,scene,preview=0){
+const cod=$('client').selectedIndex===1,lang=$('lang').value,fe=mode!==2,be=mode!==1,bug=scene===3,perf=scene===5,ref=scene===4||perf,iter=scene===2
+const spec=cod?'$speckit-':'/speckit-',imp=cod?'$impeccable ':'/impeccable '
+const use=n=>(cod?'$':$('sp').selectedIndex===0&&['test-driven-development','systematic-debugging','requesting-code-review','receiving-code-review','verification-before-completion'].includes(n)?'/superpowers:':'/')+n+' '
+const fixed=$('design').selectedIndex===0,exploring=$('design').selectedIndex===1
+const fw=preview?3:$('fw').selectedIndex,nx=fe&&fw>0,app=nx&&(preview>0||$('router').selectedIndex===0),eligible=app&&fw===3&&(!light||preview)&&!bug&&scene!==6,cache=preview||(eligible?$('cache').selectedIndex:0),trace=!!preview||fe&&$('trace').checked
+const platform=['React + Vite','Next.js 15','Next.js 16.0–16.2','Next.js 16.3+','Next.js 其他版本'][fw]+(nx?(app?'（App Router）':'（Pages Router）'):'')
+const focus=[platform+' 和 '+lang,platform,lang][mode]
+if(!preview){$('routeLabel').hidden=!nx;$('cacheLabel').hidden=!eligible
+$('why').textContent=(light?'只检查本次局部改动。缓存迁移或架构调整请切换到标准任务。':!nx?'React 项目跳过 Next.js 专项。':fw===4?'先核对锁文件、路由和对应版本文档，确认工具兼容后再使用。':fw===1?'15 使用对应版本文档与应用日志。':!app?'Pages 路由跳过 Cache Components。':fw===2?'运行时可使用 Next DevTools。官方缓存专项技能要求 16.3+。':bug?'修复 Bug 时先定位原因，缓存迁移单独安排。':'按项目实际配置选择缓存任务，日常开发无需迁移。')+' MCP 通过对话调用，技能命令需已安装。'}
+const hint={'Node.js + Fastify':'核对参数校验、插件作用范围与错误响应。','Node.js':'检查异步错误处理、超时取消和事件循环阻塞。','Go':'检查 context 传播、并发访问和 goroutine 退出条件。','Python':'检查输入校验、类型边界和异步调用中的阻塞操作。'}[lang]
+const mergePerf=perf&&trace,part=!preview&&partial()
+const steps=[]
+function add(id,g,title,tags,input,how,prompt,gate){steps.push({id,g,title,tags,input,how,prompt,gate})}
+function locate(g=0){
+add('location',g,'确认目标功能目录','Spec Kit · 功能定位','目标功能名称与目录。','','检查 .specify/feature.json 和 SPECIFY_FEATURE_DIRECTORY，确认实际生效的目录。核对已有的 spec.md、plan.md、tasks.md 是否属于目标功能。','目录不符时暂停，确认后再切换。缺少 Spec 时先补建，缺少 plan 或 tasks 时在规划阶段生成。')
+}
+if(scene===6){
+ add('inventory',0,'检查已有项目','Agent · 只读分析','仓库根目录、目标功能和现有工程规范。','先确认已有配置。已完成接入的项目可直接进入对应开发场景。','检查【目标功能】的代码、测试和文档，列出已有的 Spec Kit 配置、工程原则、功能目录及缺失项。先不修改文件。','确认当前客户端是否已接入，并核对待保留的配置和文档。')
+ add('setup',0,'接入 Spec Kit','终端 · 项目根目录','已核对的项目配置。','未初始化时使用下方命令。已有 Spec Kit 但缺少当前客户端时，只使用备用命令。已经接入就跳过。执行前检查文件冲突。','specify init --here --integration '+(cod?'codex':'claude'),'确认客户端能找到 Spec Kit 命令，且原有项目文件未被意外覆盖。')
+ steps[steps.length-1].scope='specify integration install '+(cod?'codex':'claude')
+ add('principles',0,'核对项目工程原则','Spec Kit · constitution','仓库现有规范、架构边界和测试约定。','已有有效工程原则时跳过。仅在缺失或团队原则变化时执行。',spec+'constitution 根据仓库现有规范制定工程原则，列出需要团队确认的事项。','检查 .specify/memory/constitution.md。保留团队约定，避免写入单个功能的细节。')
+ add('baselineSpec',1,'确认已有功能的行为','Agent · 整理现状','目标功能的入口和已有测试。','已有有效 Spec 时直接切换到「已有功能迭代」。没有 Spec 时只整理本次涉及的功能。','根据【目标功能路径】和测试整理现有行为、异常情况和验收条件。区分已验证的行为与待确认的业务规则。先不改代码。','请业务负责人确认需要保留的行为。不要把现有缺陷直接写成需求。')
+ add('bootstrap',1,'补建目标功能 Spec','Spec Kit · specify','已确认的现有行为和验收条件。','仅在目标功能没有 Spec 时执行。新建后核对当前目录，随后切换到「已有功能迭代」。',spec+'specify 根据【已确认的现有行为与验收条件】为目标功能建立基线需求，不增加新功能。','确认 spec.md 与现状一致。下一步在「已有功能迭代」中描述本次变化，再生成或更新方案和任务。')
+ locate(1)
+ return classify(steps,scene)
+}
+if(ref){
+add('base',0,perf?'测量性能基线':'确认现有行为',perf?(mergePerf?'Agent · 性能测量 · Chrome DevTools MCP':'Agent · 性能测量'):'Agent · 行为测试',perf?'目标指标、测量环境、负载和验收阈值。'+(mergePerf?'前端还需可复现的页面、交互、设备与网络条件。':''):'目标模块、对外接口和已有测试。',perf?'固定构建方式、数据和负载。前端可用浏览器轨迹，后端可用项目基准测试与性能分析工具。':'先运行现有测试。缺少关键覆盖时，补充能描述现有行为的测试。',perf?'测量【目标操作与性能指标】，记录环境、命令、样本量和波动，定位瓶颈。'+(mergePerf?'前端页面用 Chrome DevTools MCP 录制：先调用 performance_start_trace，完成操作后调用 performance_stop_trace，再用 performance_analyze_insight 分析。固定构建模式、视口、网络和缓存状态，区分加载与交互，检查 LCP、布局偏移、主线程长任务和关键请求，附上录制文件路径。':'')+'先不修改实现。':'核对【目标模块】的现有行为，运行相关测试并记录结果。先不修改实现。',perf?'确认测量可重复，并明确优化目标。':'确认相关测试通过。若已有失败，先排查原因，再开始重构。')
+const planName=perf?'优化方案':'重构方案'
+add('strategy',1,'制定'+planName,'Agent · 技术规划',perf?'实测瓶颈和目标指标。':'已确认的行为和测试结果。','先确认方案，再按编号执行。','根据'+(perf?'测量结果和瓶颈':'已有行为和测试结果')+'制定'+planName+'。按步骤编号，写清改动范围、验证方法和回退方式。先不修改代码。','确认每一步都可单独验证和回退。')
+for(const g of [2,3])if(g===2?fe:be){
+const part=g===2?'前端':lang+' 后端'
+add('opt'+g,g,part+(perf?' · 优化瓶颈':' · 小步重构'),'Agent · 项目工具','已确认的'+planName+'和步骤编号。','同一会话直接引用编号。新会话先提供方案或文件路径。每次只做一步。','请执行已确认的'+planName+'中第【编号】步，只修改'+(g===2?'【目标组件】':'【目标服务】')+'，保持对外行为不变。',perf?'检查目标指标、资源消耗和行为回归。':'运行相关测试，确认对外行为不变。')
+}
+add('compare',4,perf?'对比优化前后指标':'核对重构前后行为','Agent · 复测','','',perf?'在相同环境和负载下重复测量，对比指标、波动与资源消耗，检查功能回归。'+(mergePerf?'前端用 Chrome DevTools MCP 按同一路径重新录制并对比。':''):'重跑修改前的行为测试，核对接口、返回值和异常处理是否一致。',perf?'对照目标判断收益。证据不足时说明原因。':'确认相关测试通过，逐项说明行为差异。')
+}else if(!bug){
+if(scene===0)add('constitution',0,'制定项目工程原则','Spec Kit · constitution','团队已有的开发规范、项目技术栈和质量要求。','如果项目尚未接入 Spec Kit，先在项目根目录打开终端，执行上面的初始化命令。已有项目请先检查文件冲突。完成后，回到 AI 对话框发送下方指令。',spec+'constitution 请先阅读仓库中的代码和文档，结合【团队已有的开发规范】，为这个项目制定工程原则。\n\n'+[ '前端使用 '+platform+'，后端使用 '+lang+'。','前端使用 '+platform+'。','后端使用 '+lang+'。'][mode]+'\n请逐项说明以下内容。\n1. 各模块负责什么？哪些模块可以互相调用？\n2. 提交代码前要运行哪些测试和质量检查？怎样才算通过？\n3. 代码审查时要检查什么？满足哪些条件才能合并？\n4. 团队以后如何修改这些原则？\n\n请单独列出还需要团队决定的问题。只写适用于整个项目的规则，不要加入某个功能的具体实现。','检查 .specify/memory/constitution.md，确认每条规则都能执行和检查。首次建立项目原则时运行一次。日常开发沿用已有原则，只有团队调整规则时才需要修订。')
+if(iter){
+locate()
+add('read',0,'读取已有需求','Agent · 只读分析','原有 Spec 或功能路径、当前实现、测试及本次变更说明。','引用原始资料，用自然语言让 AI 对照现状。没有原 Spec 时先选择「已有项目首次接入」，为目标功能补建 Spec。','阅读【原需求或代码路径】和已有项目原则。对照 '+focus+' 的代码、调用方和测试，说明当前功能如何运行、哪些行为与文档不一致，并注明依据。仅分析，不修改文件。','确认哪些旧行为须保留，哪些已有偏差需单独处理。')
+add('impact',0,'分析变更影响','Agent · 依赖与兼容性分析','已确认的现状和本轮需求差异。','追加本轮变更，让 AI 追踪受影响的调用方与数据流。','对照【本轮变更】列出新增、修改、移除、保持不变的行为。追踪依赖和兼容风险，逐项列出新需求的验收标准，以及需要重新运行的已有测试。','确认影响边界后再更新需求。可独立交付的大改动可切换到新增独立功能并引用原 Spec。')
+add('delta',0,'修订已有 Spec','Agent · 直接编辑','已确认的差异、目标 spec.md 路径和历史验收条件。','修改留存的原 Spec 时直接指定文件。若原文档已归档且需要独立功能目录，切换到新增独立功能并引用旧资料。','只修订【已有 spec.md 路径】。记录本轮差异、需保留的行为和新验收标准，明确被替代的条款。行为变更须写明测试要求。暂不改实现。','检查差异并确认后续命令指向同一目录。不要为同一功能重复创建目录。')
+}else add('spec',0,'定义需求','Spec Kit · specify','原始需求、目标用户、范围和限制。','在项目会话中选择 specify 命令。粘贴需求或引用需求文件，涉及行为变更时，在需求中写明测试要求和验收条件。',spec+'specify 请根据【需求原文或文件路径】说明用户要解决什么问题、本次做什么、哪些内容不在范围内。写清正常流程和异常处理方式，为每项需求列出验收标准。把还需确认的业务规则单独列出。','审阅 spec.md。补齐会改变实现方向的规则后，再进入设计或技术规划。')
+add('clarify',0,'确认需求是否清楚','Spec Kit · clarify','本次功能的 spec.md。','写好或更新需求后执行。回答 AI 提出的问题，再制定技术方案。',spec+'clarify','检查需求文档是否记录了你的回答。没有需要澄清的问题就继续。')
+if(fe&&(fixed||exploring)){
+if(fixed)add('fig',0,'读取设计稿','Figma MCP · 有设计稿时使用','可访问的 Figma 节点链接、现有组件库路径。','复制目标节点的分享链接，在对话中明确要求调用 Figma MCP。检查返回的截图与所选节点是否一致。仅有静态稿时直接上传图片。','请用 Figma MCP 读取【节点链接】中的设计稿并获取截图。对照【组件库路径】，说明哪些组件可以复用、布局如何适配不同屏幕、各组件有哪些交互状态。记录设计稿尺寸，列出设计稿未说明的状态，不要自行改稿。','把组件映射和确认后的设计约束交给 plan。若读取失败，补充截图或权限后再继续。')
+if(exploring)add('init',0,'建立设计上下文','Impeccable · init · 每个项目一次','项目定位、目标用户和已确认的设计约束。','首次使用时运行 init，回答它提出的产品问题。已有有效 PRODUCT.md 可跳过。',imp+'init','核对 PRODUCT.md。后续审查沿用这份上下文。')
+if(exploring)add('explore',0,'生成并确认设计方案','Impeccable · 设计探索','已确认的任务目标和现有设计规范。','首次使用且没有 PRODUCT.md 时，先在「按需执行」中建立设计上下文。拿到方案后由你确认布局、交互状态和响应式规则。',imp+'根据【需求与设计限制】提出界面结构、交互状态与响应式方案。先给方案，暂不修改代码。','人工确认后将结论写入需求，再执行 Plan。方案未确认时暂停。')
+}
+if(part)add('plan',1,iter?'修订实施方案':'规划技术方案','Spec Kit · plan','已确认的 spec.md、本轮范围和已有的共享方案。','已有可用的共享方案时跳过。更新前先确认影响范围。',spec+'plan 只规划【本轮范围】涉及的 '+focus+' 改动，保留其他模块的方案。说明修改的模块、数据如何传递、出错时如何处理，以及兼容性验证、测试和回滚方式。','对照原方案检查改动，其他模块的方案未被改写。')
+else if(iter){
+add('plan',1,'修订实施方案','Spec Kit · plan','已修订的 spec.md 和已有的 plan.md（如有）。','缺少方案时直接生成。已有方案时先保留原稿以便审查差异。若只需局部调整，可直接编辑 plan.md，跳过生成命令。',spec+'plan 请根据修订后的需求，更新 '+focus+' 的实施方案。只修改受影响的部分，说明如何兼容现有功能、哪些功能需要重新测试，以及出现问题时如何回退。','对照原方案检查改动，避免无关内容被重写。')
+}else add('plan',1,'规划技术方案','Spec Kit · plan','已批准的 spec.md、现有工程约束和接口文档。','选择 plan。将上一步的结论和必须保留的技术决策一起发给 AI。只维护一份实施计划。',spec+'plan 请先阅读 spec.md 和现有代码，结合【技术约束】，为 '+focus+' 制定实施方案。说明哪些模块需要修改、数据如何传递、出错时如何处理。列出外部依赖，并写清如何验证兼容性、执行测试和回滚。','审阅 plan.md 和适用的接口契约。若有版本疑问，先核实文档，再拆任务。')
+if(part)add('tasks',1,iter?'更新任务清单':'生成执行清单','Spec Kit · tasks','当前功能的 spec、plan 和已有任务。','已有可用的任务清单时跳过生成。需要补充时，先保存原清单，再核对差异。',spec+'tasks 只补充【本轮范围】缺少的任务，保留其他任务的编号、负责人和状态。','确认本轮编号、依赖与测试顺序。其他模块任务未被覆盖。')
+else{
+ add('tasks',1,iter?'更新任务清单':'生成执行清单','Spec Kit · tasks',iter?'当前功能的 spec、plan 和已有任务（如有）。':'当前功能的 spec、plan 和已确认的契约。','确认 spec.md 已写明行为变更的测试要求。迭代时保留历史任务编号和完成状态。纯视觉改动列出视觉验收要求。',spec+'tasks','确认测试任务排在对应实现之前。只生成清单，不改业务代码。')
+ steps[steps.length-1].scope=spec+'tasks 对行为变更按 TDD 安排测试、实现和复测，保留已完成的任务。'
+}
+add('analyze',1,'核对需求与任务','Spec Kit · analyze','同一功能下的 spec.md、plan.md、tasks.md。','核实当前功能目录后调用，只读检查三份文件的一致性。',spec+'analyze','处理影响执行的冲突或遗漏，再进入实现。')
+if(fe){
+const g=2
+if(!nx)add('react',g,'检查组件性能','Vercel · vercel-react-best-practices','组件路径和当前性能目标。','修改组件逻辑、请求或依赖时用。纯文案修改可跳过。',use('vercel-react-best-practices')+'检查【目标组件】的请求瀑布、重渲染、状态订阅和按需加载。只报告与当前修改有关的问题。','用渲染记录或构建结果验证建议。')
+else add('react',g,'React 最佳实践','Vercel · vercel-react-best-practices','本轮任务编号、组件路径、设计约束。','适用于 React 和 Next.js。按实际版本及路由模式筛选规则，缓存与渲染行为以项目版本文档为准。把与当前任务有关的约束带到实现步骤。',use('vercel-react-best-practices')+'阅读【任务编号和目标路径】，按当前路由模式检查数据依赖、渲染和包体积风险。只列出与本次修改有关的问题，并说明如何验证。','核对建议与当前 Next.js 版本相符，保留本轮实现约束。')
+}
+const byNo=spec+'implement 只执行【任务编号】'+['','中的前端任务','中的后端任务'][mode]+'，完成后停止。'
+add('implement',mode===2?3:2,'执行任务清单','Spec Kit · implement',part?'本轮任务编号、依赖和允许修改的范围。':'已核对范围和依赖的 tasks.md。',(part?'逐项核对任务编号，保留他人的任务和完成状态。':(mode?'先核对前后端边界。':'默认执行清单中的全部待办。')+'只做部分任务时，先切换到分阶段交付。')+'行为变更由 AI 在 Implement 内使用 test-driven-development，先确认测试按预期失败，再实现并复测。纯视觉改动以视觉验收为主。',part?byNo:spec+'implement'+['',' 只执行前端任务，完成后停止。',' 只执行后端任务，完成后停止。'][mode],'核对本轮文件、任务状态和测试结果。范围指令依赖 Agent 遵循，越界或缺少依赖时暂停。')
+if(!part)steps[steps.length-1].scope=byNo
+}else{
+add('bug',0,'复现与定位','Superpowers · systematic-debugging','预期行为、实际行为、复现条件和脱敏日志。','选择调试 Skill，让 AI 先复现，再逐个验证假设。线上问题可附 Sentry 事件链接。',use('systematic-debugging')+'根据【异常描述与证据】复现故障，按调用顺序找出结果最先偏离预期的位置。逐一验证可能的原因，说明判断依据和受影响的功能。查明原因前不要改代码。','确认根因能解释故障。无法复现时补证据，避免猜测性修复。')
+add('fix',1,'回归测试与修复','Superpowers · test-driven-development','已验证的根因和最小复现步骤。','沿用调试会话加载 TDD Skill。只修改责任模块，后续仅执行受影响层的验收。',use('test-driven-development')+'把复现步骤写成回归测试。确认测试因这个问题失败后，只修改导致问题的代码。重新运行该测试和相关用例，记录修复前后的结果。','确认同一回归测试由失败转为通过。按受影响范围选择后续验收。')
+}
+if(be)add('api',4,'验收后端行为',lang+' · Agent 调用项目测试工具','接口契约、测试环境和已配置的测试身份。','无需额外 Skill。在对话中让 AI 查找仓库已有的集成测试和启动方式。仅使用隔离的测试环境。','读取项目测试说明和 CI 配置，对受影响的 '+lang+' 服务执行契约与集成测试。检查正常请求、边界值、权限不足和调用失败时的响应。'+hint+'列出执行的命令，对比预期结果与实际响应，并说明哪些依赖使用了模拟数据。','对照契约确认真实响应。如果测试失败，保留日志用于排查。在审查说明中注明尚未验证的依赖。')
+if(fe){
+const pw=use('playwright-cli'),dev=!bug&&!ref
+add('browser',4,'浏览器功能验收','Microsoft · playwright-cli','测试地址和本轮验收条件。当前会话已有地址时可省略。',dev?'只验证页面行为。若没有 spec.md，请改为提供验收条件。':'在测试环境按原操作路径检查，保存关键截图。',pw+'打开【测试地址】，'+(bug?'按原复现步骤验证修复并检查相关功能。':ref?'核对改动前后的关键交互是否一致。':part?'仅按本轮任务的验收条件验证，列出结果和失败原因。':'按 spec.md 逐项验证功能，列出结果和失败原因。')+'同时检查控制台报错和请求失败。','逐项核对预期和实际结果，确认失败项能复现。')
+if(dev&&fixed)add('visual',4,'设计稿走查','Microsoft · playwright-cli','Figma 节点链接和测试地址。请确保浏览器窗口与设计稿的宽度一致，页面内容与字体也一致。','通过 Figma MCP 获取参考稿，或直接附上参考截图。仅比较已确认的设计。',pw+'对照【Figma 节点链接】和【测试地址】，在相同视口下截图并列出视觉差异。','核对尺寸、间距、字体和交互状态。保留截图，无法判断的差异交给人确认。')
+if(dev&&exploring)add('visual',4,'按确认方案验收界面','Microsoft · playwright-cli','已确认的界面方案、目标视口和测试地址。','有参考图时用相同视口对比。只有文字方案时，按已确认的验收条件核对。',pw+'打开【测试地址】，按已确认的界面方案核对布局、响应式和交互状态，保留截图并列出差异。','确认关键状态与方案一致。缺少参考图时不宣称像素级一致。')
+add('e2e',4,'把验收步骤写成自动化测试','Microsoft · playwright-cli','已通过验收的操作步骤和每一步的预期结果。','功能验收通过后、合并前使用。先查有没有现成的测试，有就更新，避免重复写。只需要这次检查、以后不会重复操作的，可以跳过。',pw+'把【操作步骤和预期结果】写成 Playwright 测试并运行。','确认项目中有可重复运行的测试文件，能自动操作页面并判断结果是否正确。以后改代码时可以重新运行。要在每次合并时自动执行，还需将测试接入 CI。')
+if(exploring&&!bug&&!ref)for(const [name,title,desc,out] of [['critique','审查交互设计','评估信息层级、交互反馈和操作路径','选出需要处理的设计问题。'],['audit','检查界面质量','检查可访问性、响应式、性能和主题适配','按影响程度合并问题清单，确认本轮范围。'],['polish','修整并复验','仅按已确认的清单修改界面，保持原有业务行为','重新执行浏览器验收，核对修复前后截图和行为。']])
+add(name,4,title,'Impeccable · '+name,'目标组件路径、页面截图和前一步结果。','调用 '+name+'，指定目标范围。'+(name==='polish'?'只在确认需要修改时执行。':'先看报告，暂不修改实现。'),imp+name+' 【页面或组件路径】。'+desc+'。'+(name==='polish'?'':'列出证据与优先级，暂不修改。'),out)
+}
+if(!bug&&!ref&&part)add('stage',4,'核对本轮交付范围','Agent · 只读检查','本轮任务编号、需求和验证记录。','其他模块尚未完成时只核对当前范围。整项功能完成后切换到「共享 Spec · 整体验收」，直接进入 Converge。','仅对照 spec.md 和 tasks.md 核对【本轮任务编号】的实现与验收结果，列出遗漏和依赖，不改动文件。','本轮任务各有验证依据。其他人的待办保持原状，不将阶段完成视为整个功能完成。')
+else if(!bug&&!ref)add('converge',4,'核对需求是否全部实现','Spec Kit · converge','本次需求、方案、任务清单和测试结果。','实现后对照 spec.md、plan.md 和 tasks.md 查找遗漏。发现差距时会把待办任务追加到 tasks.md。此步骤不代表测试已经通过。若当前版本没有此命令，请让 AI 对照 spec.md、plan.md 和 tasks.md 逐项核查。',spec+'converge','若追加了任务，在「按需执行」中完成「补齐遗漏任务」后再次运行 Converge。没有遗漏时进入代码审查。')
+if(!bug&&!ref&&!part)add('fill',4,'补齐遗漏任务','Spec Kit · implement','Converge 追加到 tasks.md 的新任务。','仅在 Converge 追加了任务时执行，没有新增任务就跳过。完成后回到「手动执行」再次运行 Converge，直到报告没有遗漏。',spec+'implement 只执行 Converge 新追加的'+['','前端','后端'][mode]+'任务，完成后停止。','新增任务已完成并通过测试，再次 Converge 未发现遗漏。')
+add('review',5,'审查本次改动','Superpowers · requesting-code-review','需求、目标分支和测试结果。','在补全列表选中 Skill 后附上审查范围。该 Skill 会请求独立审查。未提交改动需单独核查，提交区间不包含工作区差异。',use('requesting-code-review')+'审查当前分支相对于【目标分支】的提交，并单独检查已暂存、未暂存的修改和未跟踪的新文件，排除无关改动。核对需求、回归风险和测试缺口。请先列出问题、代码位置和判断依据，无法检查的范围须注明，暂时不要修改代码。','核对范围和发现的问题。有意见时由 AI 先核实并处理，重大修改重新审查。之后自动进入完成前验证。')
+add('receive',5,'核实并处理审查意见','Superpowers · receiving-code-review','','','对照需求、代码和测试核实意见。只修复已确认且在授权范围内的问题，修复后复测。对不成立的意见说明依据。重大修改后重新审查。','逐项核对处理结果。仍有阻塞问题时暂停交付。')
+steps[steps.length-1].skill=use('receiving-code-review').trim()
+add('verify',5,'完成前验证','Superpowers · verification-before-completion','最终代码和项目检查脚本。','在宣布完成前按项目规则运行。',use('verification-before-completion'),'核对本轮实际执行的命令和结果。列明失败或未验证的原因，不推断 CI 或发布状态。')
+function before(anchor,id,g,title,tags,input,how,prompt,gate){
+ const i=steps.findIndex(x=>x.id===anchor);if(i<0)throw Error(anchor)
+ steps.splice(i,0,{id,g,title,tags,input,how,prompt,gate})
+}
+if(nx){
+ before(ref?'strategy':bug?'fix':'plan','nextdocs',bug?0:1,'Next.js 官方最佳实践','Next.js · 框架文档与项目规则',platform+'，目标路由文件和工程配置。','遇到路由、渲染、缓存或 SEO 决策时使用。使用对话指令读取对应版本的官方文档。next-best-practices 已不再单独发行，勿调用旧命令。', '请检查项目安装的 Next.js 版本和目标页面的路由模式，确认是否与 '+platform+' 一致。若版本不符，以项目锁定版本为准，不自动升级。先检查 AGENTS.md 或 CLAUDE.md，再读 node_modules/next/dist/docs/ 中的对应文档，没有时查匹配版本的官方文档。'+(app?'逐项核查 Server/Client 边界、串行请求、静态与动态渲染、Suspense、缓存键与失效策略、用户数据隔离、metadata 与 Hydration 风险。':'检查页面数据获取、SSR/SSG、ISR 和 next/head，避免套用 App Router API。')+'只列出与本次改动有关的规则，注明文档来源，并说明如何验证。','核对路由文件、适用规则和依据，给每个风险匹配构建、页面源代码或运行时验证方法。')
+ if(fw===2||fw===3)before(bug?'fix':'browser','runtime',bug?0:4,'Next DevTools 运行时诊断','Next DevTools MCP · 16+','运行中的本地开发服务、目标端口和路由。','当构建失败、渲染异常、页面报错或路由行为异常时使用。先访问受影响页面。未接入 MCP 时查开发日志和浏览器控制台。','通过 Next DevTools MCP 用 nextjs_index 定位【开发服务端口】并列出可用工具。核对项目后，用 nextjs_call 调用该实例提供的 get_errors，按需查路由和日志。区分服务端、浏览器和构建错误，记录如何复现，并附上对应的错误日志。','核对端口和错误来源。修复后重走同一路径并复查。连接失败时，把这一步标为“未验证”。')
+}
+if(fe&&(bug||ref))before(bug?'fix':'opt2','react',bug?1:2,'React 最佳实践','Vercel · vercel-react-best-practices','受影响的组件、Hooks 或请求路径。','按实际改动检查。',use('vercel-react-best-practices')+'检查【改动路径】。','核对渲染频率、请求和依赖，避免引入回归。')
+const first=bug?'fix':ref?'opt2':'implement'
+if(trace&&!mergePerf){
+ before(bug?'fix':ref?'strategy':'plan','perfbase',bug?0:1,'定位浏览器瓶颈','Chrome DevTools MCP · 性能基线','可复现的页面、交互、设备与网络条件。','已有可运行版本时先测基线。新页面尚不可运行时将首次测量放到实现后，不虚构改动前数据。','请用 Chrome DevTools MCP 检查【目标页面与操作】。先调用 performance_start_trace 开始录制，完成操作后调用 performance_stop_trace。根据返回的分析项，调用 performance_analyze_insight 查找原因。固定构建模式、视口、网络和缓存状态，区分加载与交互。检查 LCP、布局偏移、主线程长任务和关键请求，说明瓶颈在哪里、依据是什么，并附上录制文件的路径。','明确问题来自网络、服务端等待或浏览器执行。不要仅凭开发模式数据判断线上收益。')
+ before('review','perfend',4,'在相同条件下复测','Chrome DevTools MCP · 复测','同一页面的基线、环境与变更范围。','使用相同的生产构建方式与同一操作路径。','用 Chrome DevTools MCP 重复录制同一路径，列出样本量、指标波动、改动前后差异和未解决的阻塞原因。缺少基线时只记录本轮测量。','检查指标与功能验收，保留可复查的 trace。')
+}
+if(cache){
+ const prior=steps.find(x=>x.id===first)
+ prior.how='缓存专项已处理的内容不重复修改，只执行其余任务。'+prior.how
+ prior.prompt+=' 跳过已通过专项验收的缓存任务。'
+ const adopt=cache===1,skill='next-cache-components-'+(adopt?'adoption':'optimizer')
+ before(first,'cache',2,adopt?'迁移缓存机制':'优化首屏与导航','Next.js · '+skill,adopt?'明确批准的迁移范围、App Router 路由清单和可回退配置。':'已开启 cacheComponents、目标入口、首屏要求及与 next 同版本系列的 @next/playwright。',adopt?'仅在本次任务明确包含启用 Cache Components 时调用。该配置会影响项目内其他 App 路由。':'仅在首屏内容不完整、导航等待或 Suspense 阻塞已有证据时使用。未启用缓存时跳过。',use(skill)+(adopt?'先确认当前项目使用 App Router 且未开启 cacheComponents。按【已确认迁移范围】启用 Cache Components，逐一解决各路由的构建错误，验证动态内容与用户隔离。列出剩余问题与回退步骤。不要自行升级框架。':'确认项目版本支持该技能，已启用 cacheComponents，且 @next/playwright 与框架版本匹配。围绕【目标路由与入口】先用 instant() 写出能复现问题的测试，定位静态外壳与 Suspense 阻塞，逐项优化并在本地生产构建验证。确认动态数据仍然正确且能及时更新。'),adopt?'构建通过，受影响路由已回归，动态数据未被误缓存。已完成的迁移任务不重复执行。':'断言在改动前后有可核验结果。保留回归测试，不向线上暴露测试接口。')
+}
+
+if(be&&(lang==='Go'||lang==='Node.js + Fastify')){
+ const [fast,modern,parallel,gopls]=serverTools()
+ const anchor=bug?'fix':ref?'opt3':'implement'
+ const insert=(where,t,g)=>before(where,t.id,g,t.title,t.tags,t.input,t.how,t.prompt,t.gate)
+ const api=steps.find(x=>x.id==='api')
+ if(lang==='Go'){
+  insert(iter?'impact':bug?'fix':ref?'strategy':'plan',gopls,iter||bug?0:1)
+  insert(anchor,modern,bug?1:3)
+  if($('concurrent').checked)insert(anchor,parallel,bug?1:3)
+  api.prompt+=' 对受影响的 Go 包运行 go test 和 go vet，比较修改前后的 gopls 诊断结果。'+($('concurrent').checked?'在支持的环境中对相关包运行 go test -race，说明覆盖了哪些并发路径。':'')
+ }else{
+  insert(anchor,fast,bug?1:3)
+  api.prompt+=' 使用 fastify.inject() 执行前面列出的请求，逐项断言响应状态码和字段。测试结束后关闭应用。区分进程内测试和真实网络联调。'
+ }
+}
+for(const x of steps)x.prompt=x.prompt.replace(/） (?=[一-龥])/g,'）').replace(/。 +/g,'。').replace(/([一-龥])(Node[.]js|Go|Python)(?= 后端)/g,'$1 $2')
+if(light&&!preview)return lightSteps(classify(steps,scene),scene,mode)
+if(!preview&&scene<3&&$('specScope').selectedIndex===2){
+ const conv=steps.find(x=>x.id==='converge')
+ conv.how='先确认当前目录和共享 Spec 一致，前后端均已完成。该命令会检查全部需求并可能追加任务。'
+ conv.gate='有新增任务时，在「按需执行」中补齐遗漏任务，再回到这里运行 Converge。确认完整后进行整体验收。'
+ const final=['converge','fill','api','browser','e2e','review','receive','verify'].map(id=>steps.find(x=>x.id===id)).filter(Boolean)
+ const web=final.find(x=>x.id==='browser');if(web){web.title='整体功能验收';web.how='前后端联调完成后，在测试环境按 spec.md 验证完整的用户流程。'}
+ final.unshift({id:'location',g:0,title:'确认共享功能目录',tags:'Spec Kit · 功能定位',prompt:'核对共享 Spec 目录、各模块的任务状态和验收证据。',gate:'各模块已完成，文档指向同一功能。'})
+ return classify(final,scene)
+}
+return classify(steps,scene)
+}
+let pick=-1
+const kitInfo=[
+['react','React Best Practices','组件性能与请求瀑布','组件逻辑、数据请求、重渲染或体积变化时用。纯文案可跳过。','https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices'],
+['nextdocs','Next.js 官方最佳实践','规划前核对渲染与缓存','涉及路由、SSR、ISR、SEO、RSC 或数据缓存时使用。按应用实际版本核实。','https://github.com/vercel-labs/next-skills'],
+['runtime','Next DevTools MCP','排查运行时错误','编译失败、Hydration 异常、服务端报错或路由不符时使用。需有运行中的开发服务。','https://github.com/vercel/next-devtools-mcp'],
+['optimizer','Next Cache Components Optimizer','已启用缓存，优化首屏和导航','App Router 已开启 Cache Components，且首屏或导航存在阻塞时用。仅优化具体入口，勿用来启用缓存。','https://github.com/vercel/next.js/blob/v16.5.1/skills/next-cache-components-optimizer/SKILL.md'],
+['adoption','Next Cache Components Adoption','未启用缓存，计划迁移','仅限已批准的 App Router 缓存迁移。涉及全局配置，普通功能改动或已开启时跳过。','https://github.com/vercel/next.js/blob/v16.5.1/skills/next-cache-components-adoption/SKILL.md'],
+['perfbase','Chrome DevTools MCP','定位性能瓶颈并复测','页面加载慢、交互卡顿或布局偏移时用。选中“排查浏览器性能”可将测量和复测加入流程。','https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md'],
+['browser','Playwright CLI','交互、截图与回归','页面可运行后验证用户流程和结果。单纯接口变更可按影响范围选择。','https://github.com/microsoft/playwright-cli']
+]
+function chooseKit(i){pick=pick===i?-1:i;showTools();if(pick>=0&&typeof window!=='undefined')$('quick').scrollIntoView({block:'nearest'})}
+function showTools(){
+ $('kits').hidden=mode===2
+ const hit=id=>x=>x.id===id||(x.id==='cache'&&x.tags.endsWith('-'+id))||(id==='perfbase'&&x.id==='base'&&x.tags.includes('Chrome DevTools'))
+ const match=id=>allSteps.findIndex(hit(id))
+ $('tiles').innerHTML=kitInfo.map(([id,name,brief],i)=>'<button aria-expanded="'+(pick===i)+'" class="'+(pick===i?'on':'')+'" onclick="chooseKit('+i+')">'+(i+1)+' · '+name+'<small>'+brief+'</small></button>').join('')
+ $('quick').hidden=pick<0
+ if(pick<0)return
+ const [id,name,brief,when,url]=kitInfo[pick], index=match(id)
+ const source=index>=0?allSteps:build(1,2,id==='optimizer'?2:1)
+ const item=index>=0?allSteps[index]:source.find(hit(id))
+ const kind=item.kind===1?'按项目规则执行 · 手动补查时使用':item.tags.includes('MCP')?'MCP 对话请求':id==='nextdocs'?'AI 对话指令':$('client').value+' 技能命令'
+ $('quick').innerHTML='<div class="row"><h3>'+name+'</h3><button onclick="chooseKit('+pick+')">收起 ×</button></div><small>'+(index>=0?types[item.kind]+' · 当前路线':'仅供查阅 · Next.js 16.5.1 App Router，未加入当前路线')+'</small><p><b>使用时机　</b>'+when+'</p><p><b>先准备　</b>'+item.input+'</p><div class="box dark"><div class="row"><h3>'+kind+'</h3><button onclick="copyText(this, &quot;quickprompt&quot;)">复制指令</button></div><pre id="quickprompt"></pre></div><p><b>验收　</b>'+item.gate+'</p><div class="row"><a target="_blank" rel="noopener" href="'+url+'">官方说明</a>'+(index<0?'':'<button onclick="goItem(allSteps['+index+'].id);document.getElementById(&quot;detail&quot;).scrollIntoView()">进入流程步骤</button>')+'</div>'
+ $('quickprompt').textContent=item.fallback||item.prompt
+}
+function key(s){return (light?'light/':'standard/')+(!light&&scene<3?$('specScope').selectedIndex+'/':'')+(mode!==1&&$('lang').value==='Go'&&$('concurrent').checked?'parallel/':'')+(mode===2?'':[$('fw').selectedIndex,$('routeLabel').hidden?0:$('router').selectedIndex,$('cacheLabel').hidden?0:$('cache').selectedIndex,$('trace').checked].join('.'))+'|'+(light||mode===2||scene>2?'':$('design').selectedIndex)+'/'+$('client').selectedIndex+'/'+scene+'-'+mode+'-'+(mode===1?'':$('lang').value)+s.id}
+function jump(n){pos=n;render();if(typeof window!=='undefined'&&$('detail').getBoundingClientRect().top<0)$('detail').scrollIntoView()}
+function panel(s){
+ const auto=s.kind===1
+ const init=s.id==='constitution'?'<div class="box"><div class="row"><h3>终端 · 仅在首次接入时执行</h3><button onclick="copyText(this,&quot;initcmd&quot;)">复制命令</button></div><pre id="initcmd">specify init --here --integration '+($('client').selectedIndex?'codex':'claude')+'</pre><small>--here 表示当前目录。已有项目先检查文件冲突，已初始化时跳过。</small></div>':''
+ const kind=s.id==='setup'?'终端 · 项目根目录':auto?'AI 要做的检查':s.tags.includes('MCP')?'MCP · 发到对话框':/^[/$]/.test(s.prompt)?$('client').value+' · '+(s.prompt.includes('【')?'替换占位内容后发送':s.prompt.includes(' ')?'发送指令':'直接执行'):'发到 AI 对话框'
+ const more=s.scope||s.fallback
+ const info=auto?'':('<p>'+s.how+'</p>')
+ const tag=auto?'触发时机':s.kind===2?'什么时候用':'准备材料'
+ return '<div class="row"><span class="badge b'+s.kind+'">'+types[s.kind]+'</span><small>'+(pos+1)+' / '+steps.length+'</small></div><h2>'+s.title+'</h2><b id="tags">'+s.tags+'</b><h3>'+tag+'</h3><p>'+(s.when||s.input)+'</p>'+init+info+'<div class="box '+(auto?'':'dark')+'"><div class="row"><h3>'+kind+'</h3>'+(auto?'<button onclick="openRules()">查看项目规则</button>':'<button onclick="copyText(this,&quot;prompt&quot;)">复制</button>')+'</div><pre id="prompt"></pre></div>'+(more?'<details><summary>'+(auto?'AI 未执行时，手动补查':s.id==='tasks'?'需要补充测试任务时':s.id==='setup'?'已有 Spec Kit，仅补装客户端时':s.id==='review'?'指定审查范围时':'只执行指定范围时')+'</summary><pre id="moreText"></pre><button onclick="copyText(this,&quot;moreText&quot;)">复制备用指令</button></details>':'')+'<div class="gate"><b>如何确认结果</b>'+s.gate+(s.id==='review'?'<div><button onclick="goItem(&quot;receive&quot;)">查看审查意见处理</button> <button onclick="goItem(&quot;verify&quot;)">查看 AI 验证清单</button></div>':'')+'</div><footer><label><input type="checkbox" id="tick"> 已核对</label><div><button id="prev" '+(!pos?'disabled':'')+'>上一步</button> <button id="next">'+(pos===steps.length-1?'回到开头':'下一步')+'</button></div></footer>'
+}
+function render(){
+allSteps=build(mode,scene)
+if(!allSteps.some(t=>t.kind===filter))filter=0
+steps=allSteps.filter(t=>t.kind===filter)
+if(pos>=steps.length)pos=0
+renderRules();showTools();showServer()
+$('filters').innerHTML=types.map((t,i)=>{let n=allSteps.filter(x=>x.kind===i).length;return '<button '+(n?'':'disabled')+' aria-pressed="'+(i===filter)+'" class="'+(i===filter?'on':'')+'" onclick="selectFilter('+i+')">'+t+' · '+n+'</button>'}).join('')
+$('filterHelp').textContent=light&&filter===0?'发送一次需求即可。行为变更需测试，独立审查按需执行，完成前验证始终保留。':['按顺序执行，每步确认结果后再继续。','这里列出 AI 应在工作中主动完成的检查。先把项目规则合并到仓库，再核对实际结果。手册不会执行命令或强制触发 Skill。','只在满足条件时使用。请在对应的开发阶段执行，无需等所有手动步骤结束。'][filter]
+ const closing=!light&&scene<3&&$('specScope').selectedIndex===2
+ $('visual').hidden=light||mode===2||scene>2||closing;$('trace').parentElement.hidden=scene===6||closing
+ if(closing){$('cacheLabel').hidden=true;$('goControls').hidden=true}
+ $('specLabel').hidden=$('scopeHint').hidden=light||scene>=3
+ $('scopeHint').textContent=['当前功能独立验收。若只交付部分任务，请选择分阶段交付。','只实现指定任务，按本轮范围验收。等整个功能完成后再运行 Converge。','确认各模块均已完成，跳过重复规划和实现，从 Converge 开始。'][$('specScope').selectedIndex]
+$('spLabel').hidden=$('client').selectedIndex===1; $('tip').textContent=$('client').selectedIndex?'在 Codex CLI 用 $ 选择技能，按补全显示的全名调用。':'在 Claude Code 输入 / 查看技能。按 Superpowers 的安装方式选择前缀，旧版 Spec Kit 或其他插件以实际补全为准。'
+let s=steps[pos],num=steps.filter(t=>done.has(key(t))).length
+$('scenes').innerHTML=(light?[1,2,3,4,5]:[0,6,1,2,3,4,5]).map(i=>'<button class="'+(scene===i?'on':'')+'" onclick="if(!light&&scene!=='+i+')document.getElementById(&quot;specScope&quot;).selectedIndex=0;scene='+i+';filter=0;jump(0)">'+scenes[i]+'</button>').join('')
+$('intro').textContent=closing?'共享功能已进入整体验收。请先核实各模块的任务状态。':['首次建立项目原则，再开始首个功能。仅初始化时，制定工程原则后即可结束。','复用已有项目原则，为独立功能创建新的 Spec。','先核对目标功能目录，再读原需求。没有 Spec 时选择「已有项目首次接入」。','先复现并建立失败用例，再修复根因和复测。','先确认已有行为与测试，再小步改动并复测。','先测量瓶颈，再对照基线核实优化效果。','先检查配置，只补齐缺失的内容。接入完成后切换到相应的开发场景。'][scene]
+ for(const [id,on] of [['lightBtn',light],['standardBtn',!light]]){$(id).className=on?'on':'';$(id).setAttribute('aria-pressed',String(on))}
+ $('levelHint').textContent=light?'适合目标明确、范围小、容易验证的改动。直接描述需求，无需生成规划文档。项目初始化、首次接入或高风险变更请用标准任务。':'适合常规业务需求和复杂功能。需求开发走完整 Spec Kit 流程，修复、重构和性能优化按各自流程执行。只改一处且风险低时可选轻量任务。'
+ if(light)$('intro').textContent=['','仅限无需跨模块协调的小功能。','明确修改位置和预期效果，按需附参考图。','限影响范围清晰、可以稳定复现的问题。','保持接口和业务行为不变。','仅限可单独测量和复验的局部瓶颈。'][scene]
+$('back').hidden=mode===1;$('stack').hidden=mode===2
+$('mode').innerHTML=modes.map((t,i)=>'<button class="'+(mode===i?'on':'')+'" onclick="mode='+i+';filter=0;jump(0)">'+t+'</button>').join('')
+$('lang').disabled=mode===1
+let node=(g,t)=>{let i=steps.findIndex(x=>x.g===g);return i<0?'':'<button class="'+(s.g===g?'active':'')+'" onclick="jump('+i+')">'+t+'</button>'}
+$('map').innerHTML=[node(0,light?'任务':['初始化','需求','差异','复现','行为','基线','接入'][scene]),node(1,scene===3?'修复':scene===6?'需求':'规划'),node(2,light&&mode===0?'实现':mode===0&&filter===0&&scene<3?'全栈':'前端'),node(3,'后端'),node(4,'验收'),node(5,filter===1?'审查与验证':'审查')].filter(Boolean).join('<i>→</i>')
+if(light&&filter===0)$('map').innerHTML=''
+$('count').textContent='已核对 '+num+' / '+steps.length
+$('bar').max=steps.length;$('bar').value=num
+$('list').innerHTML=steps.map((t,i)=>'<button class="'+(pos===i?'sel':'')+'" onclick="jump('+i+')"><span>'+(done.has(key(t))?'✓':String(i+1).padStart(2,'0'))+'</span>'+t.title+'</button>').join('')
+$('detail').innerHTML=panel(s)
+if(s.scope||s.fallback)$('moreText').textContent=s.scope||s.fallback
+$('prompt').textContent=s.prompt;$('tick').checked=done.has(key(s));$('tick').onchange=e=>{e.target.checked?done.add(key(s)):done.delete(key(s));render()}
+$('prev').onclick=()=>jump(pos-1);$('next').onclick=()=>jump((pos+1)%steps.length)
+if(light&&filter===0){$('prev').hidden=true;$('next').textContent='查看自动检查';$('next').onclick=()=>selectFilter(1)}
+let a=document.querySelector('.sel');if(a.scrollIntoView&&innerWidth>800){let box=a.parentNode;box.scrollTop+=a.getBoundingClientRect().top-box.getBoundingClientRect().top-box.clientHeight/2}$('list').scrollLeft=a.offsetLeft-$('list').offsetLeft
+}
+async function copyText(b,id){try{await navigator.clipboard.writeText($(id).textContent);b.textContent='已复制'}catch{let r=document.createRange();r.selectNodeContents($(id));let sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent=document.execCommand('copy')?'已复制':'已选中，请手动复制'}}
+$('repo').onchange=()=>{moduleKey='root';renderRules()};$('specScope').onchange=selectScope;$('fw').onchange=$('router').onchange=$('cache').onchange=$('trace').onchange=$('design').onchange=()=>jump(0);$('sp').onchange=$('client').onchange=()=>{ruleFile=-1;render()};$('jb').onchange=render;$('lang').onchange=$('concurrent').onchange=()=>jump(0);$('reset').onclick=()=>{steps.forEach(s=>done.delete(key(s)));render()}
+$('links').innerHTML=['github/spec-kit','obra/superpowers','pbakaus/impeccable','microsoft/playwright-cli','vercel-labs/agent-skills','vercel/next-devtools-mcp','vercel/next.js/tree/v16.5.1/skills','ChromeDevTools/chrome-devtools-mcp','upstash/context7'].map(x=>'<a target="_blank" rel="noopener" href="https://github.com/'+x+'">'+x+'</a>').join('　')
+render()
+</script></html>
